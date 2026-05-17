@@ -1,0 +1,93 @@
+> codelock:button(1).
+continue
+> codelock:button(2).
+continue
+> codelock:button(3).
+continue
+> codelock:button(4).
+ok
+
+> codelock:change_code([1,2,3,4], [5,6,7,8]).
+{ok,code_changed}
+
+> codelock:button(1).                        
+continue
+> codelock:button(2).                        
+continue
+> codelock:button(3).                        
+continue
+> codelock:button(4).                        
+{error,wrong_code}
+> codelock:button(5).
+continue
+> codelock:button(6).
+continue
+> codelock:button(7).
+continue
+> codelock:button(8).
+ok
+
+> codelock:button(9).
+continue
+> codelock:button(9).
+continue
+> codelock:button(9).
+continue
+> codelock:button(9).
+{error,wrong_code}
+> codelock:button(9).
+continue
+> codelock:button(9).
+continue
+> codelock:button(9).
+continue
+> codelock:button(9).
+{error,wrong_code}
+> codelock:button(9).
+continue
+> codelock:button(9).
+continue
+> codelock:button(9).
+continue
+> codelock:button(9).
+{error,too_many_attempts}
+
+> codelock:button(5).
+{error,suspended}
+> codelock:button(6).
+{error,suspended}
+> codelock:button(7).
+{error,suspended}
+> codelock:button(8).
+{error,suspended}
+
+> codelock:button(5).
+continue
+> codelock:button(6).
+continue
+> codelock:button(7).
+continue
+> codelock:button(8).
+ok
+
+> codelock:button(5).
+continue
+> codelock:button(6).
+continue
+> codelock:button(7).
+continue
+> codelock:button(8).
+ok
+
+> codelock:change_code([1,2,3,4]).
+{ok,code_changed}
+
+> codelock:button(0).
+{ok,locked}
+> codelock:change_code([1,2,3,4]).
+{error,must_be_open_to_change_code}
+
+> exit(whereis(codelock), kill).
+true
+> whereis(codelock).
+<0.257.0>
